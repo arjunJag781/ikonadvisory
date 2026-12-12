@@ -343,6 +343,28 @@ nav{gap:22px}
             </select>
           </div>
           <div class="form-group">
+            <label for="referralSource">How did you hear about us? *</label>
+            <select id="referralSource" name="referralSource" required>
+              <option value="">Please select an option</option>
+              <option>Google / Online search</option>
+              <option>ACCA Directory</option>
+              <option>FreeAgent Partner Directory</option>
+              <option>LinkedIn</option>
+              <option>Other social media</option>
+              <option>Flyer / Leaflet</option>
+              <option>Word of mouth / Personal recommendation</option>
+              <option>Existing client referral</option>
+              <option>Professional / Business referral</option>
+              <option>Networking / Business event</option>
+              <option>Not sure / Can't remember</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group" id="referralOtherGroup" hidden>
+            <label for="referralOther">Please specify (Optional)</label>
+            <input type="text" id="referralOther" name="referralOther" maxlength="200" placeholder="How did you hear about us?" disabled>
+          </div>
+          <div class="form-group">
             <label for="message">Your Enquiry *</label>
             <textarea id="message" name="message" required maxlength="5000" placeholder="Please tell us briefly how we may be able to help."></textarea>
           </div>
@@ -376,7 +398,7 @@ nav{gap:22px}
       </div>
       <div class="footer-links">
         <h4>QUICK LINKS</h4>
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#founder">Meet the Founder</a><a href="#contact">Contact</a>
       </div>
       <div class="footer-links">
         <h4>CONTACT</h4>
@@ -395,6 +417,16 @@ nav{gap:22px}
 <script>
 
 
+const referralSource = document.getElementById("referralSource");
+const referralOther = document.getElementById("referralOther");
+const syncReferralOther = () => {
+  const show = referralSource.value === "Other";
+  document.getElementById("referralOtherGroup").hidden = !show;
+  referralOther.disabled = !show;
+};
+referralSource.addEventListener("change", syncReferralOther);
+syncReferralOther();
+
 document.getElementById("contactForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -402,6 +434,9 @@ document.getElementById("contactForm").addEventListener("submit", function(event
   const email = document.getElementById("email").value.trim();
   const telephone = document.getElementById("telephone").value.trim();
   const service = document.getElementById("service").value;
+  const source = referralSource.value;
+  const other = source === "Other" ? referralOther.value.trim() : "";
+  const referral = source ? source + (other ? ": " + other : "") : "Not specified";
   const message = document.getElementById("message").value.trim();
 
   if (!name || !email || !telephone || !message) {
@@ -415,7 +450,8 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     "Name: " + name + "\n" +
     "Email: " + email + "\n" +
     "Telephone: " + telephone + "\n" +
-    "Service required: " + (service || "Not specified") + "\n\n" +
+    "Service required: " + (service || "Not specified") + "\n" +
+    "How did you hear about us? " + referral + "\n\n" +
     "Enquiry:\n" + message
   );
 
