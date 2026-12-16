@@ -139,6 +139,12 @@ nav{gap:22px}
 .credential-link{font-size:12px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .credential-link:hover{color:var(--gold)}
 .credentials-logos{align-items:flex-start}
+ .professional-credentials{margin-top:52px;padding:32px;background:var(--ivory);border-top:1px solid var(--border)}
+.professional-credentials-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;margin-top:16px}
+.professional-credentials-copy h3{font:400 24px/1.3 Georgia,serif;color:var(--navy);margin-bottom:10px}
+.professional-credentials-copy p{color:var(--muted);margin:0}
+.credential-link:focus-visible,.credential-badge:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:600px){.professional-credentials{padding:24px;margin-top:36px}.professional-credentials-grid{grid-template-columns:1fr;gap:20px;text-align:center}.professional-credentials-copy h3{font-size:21px}}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 </head>
@@ -159,7 +165,8 @@ nav{gap:22px}
         <div class="about-menu" id="about-menu" hidden>
           <a href="#founder">Meet the Founder</a>
           <a href="#approach">Our Approach</a>
-          <a href="#credentials">Credentials &amp; Partners</a>
+          <a href="#credentials">Professional Credentials</a>
+          <a href="#technology-partners">Technology Partners</a>
         </div>
       </div>
       <a href="https://ikonaccounting.portal.engager.app" target="_blank" rel="noopener noreferrer">Client Portal</a>
@@ -295,6 +302,16 @@ nav{gap:22px}
         </div>
       </div>
     </div>
+    <div class="professional-credentials" id="credentials" aria-labelledby="professional-credentials-title">
+      <h2 class="section-label" id="professional-credentials-title">PROFESSIONAL CREDENTIALS</h2>
+      <div class="professional-credentials-grid">
+        <div class="credential-item"><a class="credential-badge" href="https://www.accaglobal.com/uk/en/member/find-an-accountant/find-firm/results.html?isocountry=GB&amp;location=&amp;country=GB&amp;firmname=ikon&amp;pagenumber=1&amp;resultsperpage=5&amp;hid=" target="_blank" rel="noopener noreferrer" aria-label="Find IKON on the ACCA directory"><img src="acca-logo.png" alt="ACCA"></a><a class="credential-link" href="https://www.accaglobal.com/uk/en/member/find-an-accountant/find-firm/results.html?isocountry=GB&amp;location=&amp;country=GB&amp;firmname=ikon&amp;pagenumber=1&amp;resultsperpage=5&amp;hid=" target="_blank" rel="noopener noreferrer">Find us on the ACCA directory ↗</a></div>
+        <div class="professional-credentials-copy">
+          <h3>Association of Chartered Certified Accountants</h3>
+          <p>Professional expertise, integrity and commitment to high standards.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -385,14 +402,13 @@ nav{gap:22px}
     </div>
   </div>
 </section>
-<section class="credentials" id="credentials" aria-label="Professional credentials and technology partners">
+<section class="credentials" id="technology-partners" aria-labelledby="technology-partners-title">
   <div class="container">
-    <h2 class="section-label">PROFESSIONAL CREDENTIALS &amp; TECHNOLOGY PARTNERS</h2>
-    <p>Combining professional knowledge with modern accounting technology to deliver reliable, efficient and practical support.</p>
+    <h2 class="section-label" id="technology-partners-title">TECHNOLOGY PARTNERS</h2>
+    <p>Working with trusted accounting technology providers to deliver efficient, digitally connected financial services.</p>
     <div class="credentials-logos">
-      <!-- Upload authorised acca-logo.png and freeagent-partner.png alongside index.html. Add more credential-badge blocks as needed. -->
-      <div class="credential-item"><a class="credential-badge" href="https://www.accaglobal.com/uk/en/member/find-an-accountant/find-firm/results.html?isocountry=GB&amp;location=&amp;country=GB&amp;firmname=ikon&amp;pagenumber=1&amp;resultsperpage=5&amp;hid=" target="_blank" rel="noopener noreferrer" aria-label="Find IKON on the ACCA directory"><img src="acca-logo.png" alt="ACCA"></a><a class="credential-link" href="https://www.accaglobal.com/uk/en/member/find-an-accountant/find-firm/results.html?isocountry=GB&amp;location=&amp;country=GB&amp;firmname=ikon&amp;pagenumber=1&amp;resultsperpage=5&amp;hid=" target="_blank" rel="noopener noreferrer">Find us on the ACCA directory ↗</a></div>
-      <div class="credential-badge"><img src="freeagent-partner.png" alt="FreeAgent Partner"></div>
+      <!-- Add further authorised technology partner badges and directory links here when obtained. -->
+      <div class="credential-item"><a class="credential-badge" href="https://www.freeagent.com/find-an-accountant/ikon-accounting-and-advisory-limited/" target="_blank" rel="noopener noreferrer" aria-label="Find IKON on the FreeAgent directory"><img src="freeagent-partner.png" alt="FreeAgent Partner"></a><a class="credential-link" href="https://www.freeagent.com/find-an-accountant/ikon-accounting-and-advisory-limited/" target="_blank" rel="noopener noreferrer">Find us on the FreeAgent directory ↗</a></div>
     </div>
   </div>
 </section>
@@ -408,7 +424,8 @@ nav{gap:22px}
       </div>
       <div class="footer-links">
         <h4>QUICK LINKS</h4>
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#founder">Meet the Founder</a><a href="#credentials">Credentials &amp; Partners</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#founder">Meet the Founder</a><a href="#credentials">Professional Credentials</a>
+          <a href="#technology-partners">Technology Partners</a><a href="#contact">Contact</a>
       </div>
       <div class="footer-links">
         <h4>CONTACT</h4>
